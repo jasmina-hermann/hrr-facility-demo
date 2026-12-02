@@ -6,7 +6,7 @@ interface Props {
   title: string;
   text: string;
   points: string[];
-  image?: { src: string; alt: string; fallback?: string }; // ohne Bild: Platzhalter "(Bild folgt)"
+  image?: { src: string; alt: string; fallback?: string; pos?: string; whole?: boolean }; // ohne Bild: Platzhalter "(Bild folgt)"; whole: Hochformat ganz zeigen, mit unscharfem Hintergrund
   reverse?: boolean;
   sand?: boolean;
 }
@@ -15,9 +15,10 @@ const { id, eyebrow, title, text, points, image, reverse = false, sand = false }
 
 <section id={id} class:list={["section scroll-mt-32", sand ? "section-sand" : "bg-white"]}>
   <div class="site-shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-    <div class:list={["photo aspect-[4/3]", { "lg:order-2": reverse, "photo--placeholder": !image }]}>
+    <div class:list={["photo aspect-[4/3]", { "lg:order-2": reverse, "photo--placeholder": !image, "photo--whole": image?.whole }]}>
+      {image?.whole && <img class="photo__blur" src={image.src} alt="" aria-hidden="true" loading="lazy" />}
       {image ? (
-        <img src={image.src} alt={image.alt} loading="lazy" onerror={image.fallback ? `this.onerror=null;this.src='${image.fallback}'` : undefined} />
+        <img src={image.src} alt={image.alt} loading="lazy" style={image.pos ? `object-position: ${image.pos}` : undefined} onerror={image.fallback ? `this.onerror=null;this.src='${image.fallback}'` : undefined} />
       ) : (
         <span>(Bild folgt)</span>
       )}
@@ -33,3 +34,15 @@ const { id, eyebrow, title, text, points, image, reverse = false, sand = false }
     </div>
   </div>
 </section>
+
+<style>
+  .photo--whole { position: relative; background: #1d2024; }
+  .photo--whole img { position: relative; object-fit: contain !important; }
+  .photo--whole .photo__blur {
+    position: absolute;
+    inset: 0;
+    object-fit: cover !important;
+    filter: blur(22px) brightness(.6);
+    transform: scale(1.2);
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Main.astro";
 import AudiencePage from "../components/AudiencePage.astro";
+import PhotoShow from "../components/PhotoShow.astro";
 import { IMAGES } from "../consts";
 ---
 
@@ -46,6 +47,23 @@ import { IMAGES } from "../consts";
       "Wir arbeiten für Verwaltungen, Eigentümer, Firmen und Gewerbe in Kreuzlingen, Winterthur und im Thurgau.",
       "Ein Team übernimmt innen und aussen, Sie haben eine Ansprechperson für alles. Nach einer Besichtigung erhalten Sie eine klare Offerte, die zu Ihrem Objekt passt. Ohne versteckte Kosten.",
     ]}
-    photo={IMAGES.reinigung}
-  />
+    photo={{ src: "/img/kontakt-portraet.jpg", fallback: IMAGES.team.src, alt: "Mitarbeiter der H-R-R Facility GmbH", pos: "center 14%" }}
+  >
+    <PhotoShow
+      slot="gallery"
+      title="So arbeiten wir für Ihr Objekt"
+      text="Fassaden, Dächer, Glas, Tiefgaragen und Aussenanlagen. Ein Blick auf echte Einsätze von H-R-R."
+      slides={[
+        { src: "/img/geschaeftlich-slide-1.jpg", alt: "Gereinigte Wellblechfassade mit sichtbarem Unterschied", caption: "Fassadenreinigung" },
+        { src: "/img/geschaeftlich-slide-2.jpg", alt: "Mitarbeiter von H-R-R reinigt eine grosse Glasfront", caption: "Fensterreinigung" },
+        { src: "/img/geschaeftlich-slide-3.jpg", alt: "Dach mit teilweise gereinigten Ziegeln", caption: "Dachreinigung" },
+        { src: "/img/geschaeftlich-slide-4.jpg", alt: "Mitarbeiter von H-R-R reinigt eine Tiefgarage mit dem Hochdruckreiniger", caption: "Tiefgarage" },
+        { src: "/img/geschaeftlich-slide-5.jpg", alt: "Dachziegel vor und nach der Reinigung", caption: "Sichtbarer Unterschied" },
+        { src: "/img/geschaeftlich-slide-6.jpg", alt: "Blick von der Hebebühne auf ein Mehrfamilienhaus", caption: "Hebebühne" },
+        { src: "/img/geschaeftlich-slide-7.jpg", alt: "Drei Firmenwagen von H-R-R", caption: "Unsere Fahrzeuge" },
+        { src: "/img/geschaeftlich-slide-8.jpg", alt: "Mitarbeiter von H-R-R bei der Heckenpflege", caption: "Gartenpflege" },
+        { src: "/img/geschaeftlich-slide-9.jpg", alt: "Firmenwagen von H-R-R vor einer gepflegten Liegenschaft", caption: "Liegenschaftsunterhalt" },
+      ]}
+    />
+  </AudiencePage>
 </Layout>

@@ -85,8 +85,11 @@ const strengths = [
   </div>
 </section>
 
+<!-- Optional: Foto-Slideshow zwischen Leistungen und Info-Band -->
+<slot name="gallery" />
+
 <!-- 3. Info-Band -->
-<section class="bg-white pb-20 md:pb-28">
+<section class:list={["bg-white pb-20 md:pb-28", { "pt-20 md:pt-28": Astro.slots.has("gallery") }]}>
   <div class="site-shell">
     <div class="aud-band">
       <div class="aud-band__shine" aria-hidden="true"></div>

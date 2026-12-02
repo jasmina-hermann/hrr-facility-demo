@@ -9,14 +9,20 @@ interface Props {
   kicker?: string; // kleine orange Zeile über dem Titel
   text?: string; // eine kurze Zeile unter dem Titel
   icon?: string; // grosses, fast durchsichtiges Symbol rechts
+  image?: { src: string; alt: string; pos?: string }; // optionales Foto im Hintergrund, abgedunkelt
 }
 
-const { title, kicker, text, icon = "lucide:sparkles" } = Astro.props;
+const { title, kicker, text, icon = "lucide:sparkles", image } = Astro.props;
 ---
 
-<section class="ph no-reveal">
+<section class:list={["ph no-reveal", { "ph--image": image }]}>
+  {image && (
+    <div class="ph__photo">
+      <img src={image.src} alt={image.alt} loading="eager" decoding="async" style={image.pos ? `object-position: ${image.pos}` : undefined} />
+    </div>
+  )}
   <div class="ph__glow" aria-hidden="true"></div>
-  <span class="ph__watermark" aria-hidden="true"><Icon name={icon} size={340} /></span>
+  {!image && <span class="ph__watermark" aria-hidden="true"><Icon name={icon} size={340} /></span>}
 
   <div class="site-shell ph__inner">
     {kicker && <p class="ph__in ph__kicker" style="--d: 0s">{kicker}</p>}
@@ -54,6 +60,39 @@ const { title, kicker, text, icon = "lucide:sparkles" } = Astro.props;
     color: rgba(255, 255, 255, .05);
     pointer-events: none;
   }
+  /* Variante mit Foto: Bild zoomt langsam, Verlauf links hält den Titel gut lesbar */
+  .ph__photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .ph__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: phZoom 18s ease-out both;
+  }
+  .ph__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(24, 26, 30, .9) 0%, rgba(24, 26, 30, .65) 40%, rgba(24, 26, 30, .2) 75%, rgba(24, 26, 30, .1) 100%),
+      linear-gradient(0deg, rgba(24, 26, 30, .55) 0%, transparent 45%);
+  }
+  .ph--image .ph__glow { opacity: .55; }
+  .ph--image .ph__inner { padding-top: 6rem; padding-bottom: 9rem; }
+  @media (min-width: 768px) {
+    .ph--image .ph__inner { padding-top: 9rem; padding-bottom: 13rem; }
+  }
+  .ph--image .ph__title { text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
+  .ph--image .ph__text { color: rgba(255, 255, 255, .88); }
+  @keyframes phZoom {
+    from { transform: scale(1.12); }
+    to   { transform: scale(1); }
+  }
+
   .ph__curve {
     position: absolute;
     left: 0;
@@ -122,6 +161,6 @@ const { title, kicker, text, icon = "lucide:sparkles" } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ph__in { animation: none; }
+    .ph__in, .ph__photo img { animation: none; }
   }
 </style>
