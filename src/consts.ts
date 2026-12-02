@@ -100,6 +100,11 @@ export const IMAGES = {
   hauswartung: { src: '/img/hrr-sicherheit.jpg.jpg', fallback: u('photo-1646119945537-2a73112f5913'), alt: 'Hauswart der H-R-R Facility GmbH', pos: 'center 18%' },
   renovation: { src: '/img/hrr-renovation.jpg.jpg', fallback: u('photo-1562259929-b4e1fd3aef09'), alt: 'Firmenwagen der H-R-R Facility GmbH', pos: 'center 55%' },
   garten: { src: '/img/hrr-garten.jpg.jpg', fallback: u('photo-1689728318937-17d24bc0a65c'), alt: 'Mitarbeiter von H-R-R beim Heckenschneiden', pos: 'center 50%' },
+  // Fotos für die vier Dienstleistungs-Karten auf der Startseite
+  dienstReinigung: { src: '/img/dienst-reinigung.jpg', fallback: u('photo-1718152421680-d1580e843cc9'), alt: 'Mitarbeiterin von H-R-R reinigt eine Küche', pos: 'center 40%' },
+  dienstHauswartung: { src: '/img/dienst-hauswartung.jpg', fallback: u('photo-1646119945537-2a73112f5913'), alt: 'Hauswart von H-R-R auf dem Aufsitzmäher', pos: 'center 45%' },
+  dienstRenovation: { src: '/img/dienst-renovation.jpg', fallback: u('photo-1562259929-b4e1fd3aef09'), alt: 'Firmenwagen und Geräte der H-R-R Facility GmbH', pos: 'center 55%' },
+  dienstGarten: { src: '/img/dienst-garten.jpg', fallback: u('photo-1689728318937-17d24bc0a65c'), alt: 'Mitarbeiter von H-R-R beim Rasenmähen', pos: 'center 55%' },
   sicherheit: { src: '/img/Slideshow%202.jpg', fallback: u('photo-1627905646269-7f034dcc5738'), alt: 'Mitarbeiterin der H-R-R Facility GmbH', pos: 'center 25%' },
 
   // --- Stockfotos für die Unterseiten ---
