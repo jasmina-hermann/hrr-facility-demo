@@ -105,7 +105,7 @@ export const IMAGES = {
   dienstHauswartung: { src: '/img/dienst-hauswartung.jpg', fallback: u('photo-1646119945537-2a73112f5913'), alt: 'Hauswart von H-R-R auf dem Aufsitzmäher', pos: 'center 45%' },
   dienstRenovation: { src: '/img/dienst-renovation.jpg', fallback: u('photo-1562259929-b4e1fd3aef09'), alt: 'Firmenwagen und Geräte der H-R-R Facility GmbH', pos: 'center 55%' },
   dienstGarten: { src: '/img/dienst-garten.jpg', fallback: u('photo-1689728318937-17d24bc0a65c'), alt: 'Mitarbeiter von H-R-R beim Rasenmähen', pos: 'center 55%' },
-  sicherheit: { src: '/img/Slideshow%202.jpg', fallback: u('photo-1627905646269-7f034dcc5738'), alt: 'Mitarbeiterin der H-R-R Facility GmbH', pos: 'center 25%' },
+  sicherheit: { src: '/img/vertrauen.jpg', fallback: u('photo-1627905646269-7f034dcc5738'), alt: 'Firmenwagen der H-R-R Facility GmbH vor den Garagen', pos: '30% center' },
 
   // --- Stockfotos für die Unterseiten ---
   hero: { src: u('photo-1581578731548-c64695cc6952', 1800), alt: 'Mitarbeiterin reinigt eine Glastür' },
