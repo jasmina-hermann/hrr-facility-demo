@@ -1,6 +1,7 @@
 ---
 // Grosse Foto-Slideshow mit 3D-Effekt (Swiper Coverflow).
 // Läuft automatisch, pausiert beim Darüberfahren, lässt sich wischen oder per Pfeil bedienen.
+// Jedes Foto wird vollständig gezeigt (nicht beschnitten); dahinter liegt eine unscharfe Kopie als Hintergrund.
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
@@ -10,7 +11,6 @@ interface Slide {
   src: string;
   alt: string;
   caption: string;
-  pos?: string;
 }
 
 interface Props {
@@ -39,12 +39,8 @@ const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
       <div class="swiper-wrapper">
         {slides.map((s, i) => (
           <figure class="swiper-slide show__slide">
-            <img
-              src={s.src}
-              alt={s.alt}
-              loading={i < 3 ? "eager" : "lazy"}
-              style={s.pos ? `object-position: ${s.pos}` : undefined}
-            />
+            <img class="show__bg" src={s.src} alt="" aria-hidden="true" />
+            <img class="show__img" src={s.src} alt={s.alt} />
             <figcaption class="show__caption">
               <span class="show__num">{String(i + 1).padStart(2, "0")}</span>
               {s.caption}
@@ -111,8 +107,8 @@ const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
 
   .show__slide {
     position: relative;
-    width: min(78vw, 440px);
-    aspect-ratio: 4 / 5;
+    width: min(84vw, 640px);
+    aspect-ratio: 4 / 3;
     margin: 0;
     overflow: hidden;
     border-radius: 18px;
@@ -122,16 +118,28 @@ const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
     transition: opacity .6s ease;
   }
   .show__slide.swiper-slide-active { opacity: 1; }
-  .show__slide img {
+  .show__bg,
+  .show__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
-    transform: scale(1.12);
+  }
+  .show__bg {
+    object-fit: cover;
+    filter: blur(22px) brightness(.55) saturate(1.2);
+    transform: scale(1.25);
     transition: transform 6s ease-out;
   }
-  /* langsamer Zoom auf dem aktiven Foto */
-  .show__slide.swiper-slide-active img { transform: scale(1); }
+  .show__img {
+    object-fit: contain;
+    transform: scale(.94);
+    transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  }
+  /* aktives Foto kommt nach vorne, Hintergrund zoomt langsam */
+  .show__slide.swiper-slide-active .show__bg { transform: scale(1.1); }
+  .show__slide.swiper-slide-active .show__img { transform: scale(1); }
 
   .show__caption {
     position: absolute;
@@ -141,6 +149,7 @@ const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
     display: flex;
     align-items: center;
     gap: .75rem;
+    z-index: 2;
     padding: 3.5rem 1.4rem 1.3rem;
     font-family: var(--font-head);
     font-size: 1.15rem;
@@ -197,6 +206,6 @@ const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
   .show__pagination :global(.swiper-pagination-bullet-active) { width: 28px; background: var(--hrr-orange); }
 
   @media (prefers-reduced-motion: reduce) {
-    .show__slide img, .show__caption { transition: none; }
+    .show__bg, .show__img, .show__caption { transition: none; }
   }
 </style>
