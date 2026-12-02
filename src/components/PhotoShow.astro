@@ -1,0 +1,202 @@
+---
+// Grosse Foto-Slideshow mit 3D-Effekt (Swiper Coverflow).
+// Läuft automatisch, pausiert beim Darüberfahren, lässt sich wischen oder per Pfeil bedienen.
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/pagination";
+import { Icon } from "astro-icon/components";
+
+interface Slide {
+  src: string;
+  alt: string;
+  caption: string;
+  pos?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  slides: Slide[];
+}
+
+const { eyebrow = "Einblicke", title, text, slides } = Astro.props;
+---
+
+<section class="show">
+  <div class="show__glow" aria-hidden="true"></div>
+
+  <div class="site-shell relative z-[2]">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="show__title">{title}</h2>
+      {text && <p class="show__text">{text}</p>}
+    </div>
+  </div>
+
+  <div class="show__stage">
+    <div class="swiper show__swiper">
+      <div class="swiper-wrapper">
+        {slides.map((s, i) => (
+          <figure class="swiper-slide show__slide">
+            <img
+              src={s.src}
+              alt={s.alt}
+              loading={i < 3 ? "eager" : "lazy"}
+              style={s.pos ? `object-position: ${s.pos}` : undefined}
+            />
+            <figcaption class="show__caption">
+              <span class="show__num">{String(i + 1).padStart(2, "0")}</span>
+              {s.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="site-shell show__controls">
+      <button class="show__btn show__prev" aria-label="Vorheriges Foto"><Icon name="lucide:arrow-left" size={20} /></button>
+      <div class="show__pagination"></div>
+      <button class="show__btn show__next" aria-label="Nächstes Foto"><Icon name="lucide:arrow-right" size={20} /></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, EffectCoverflow, Keyboard, Navigation, Pagination } from "swiper/modules";
+
+  document.querySelectorAll<HTMLElement>(".show").forEach((el) => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new Swiper(el.querySelector<HTMLElement>(".show__swiper")!, {
+      modules: [Autoplay, EffectCoverflow, Keyboard, Navigation, Pagination],
+      effect: "coverflow",
+      centeredSlides: true,
+      slidesPerView: "auto",
+      loop: true,
+      speed: 900,
+      grabCursor: true,
+      keyboard: { enabled: true },
+      coverflowEffect: { rotate: 0, stretch: -30, depth: 220, modifier: 1, scale: 0.86, slideShadows: false },
+      autoplay: reduce ? false : { delay: 3800, disableOnInteraction: false, pauseOnMouseEnter: true },
+      navigation: { prevEl: el.querySelector<HTMLElement>(".show__prev"), nextEl: el.querySelector<HTMLElement>(".show__next") },
+      pagination: { el: el.querySelector<HTMLElement>(".show__pagination"), clickable: true },
+    });
+  });
+</script>
+
+<style>
+  .show {
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 4.5rem;
+    color: #fff;
+    background: linear-gradient(160deg, #2a2e33 0%, #1d2024 55%, #24211e 100%);
+  }
+  @media (min-width: 768px) {
+    .show { padding: 7rem 0 6rem; }
+  }
+  .show__glow {
+    position: absolute;
+    inset: auto -20% -55% -20%;
+    height: 90%;
+    background: radial-gradient(ellipse at center, rgba(232, 118, 26, .35) 0%, rgba(232, 118, 26, .08) 45%, transparent 70%);
+    pointer-events: none;
+  }
+  .show__title { color: #fff; }
+  .show__text { margin-top: 1rem; color: rgba(255, 255, 255, .72); font-size: 18px; line-height: 1.55; }
+
+  .show__stage { position: relative; z-index: 2; margin-top: 3rem; }
+  .show__swiper { padding: 1rem 0 2rem; overflow: visible; }
+
+  .show__slide {
+    position: relative;
+    width: min(78vw, 440px);
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #111;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+    opacity: .45;
+    transition: opacity .6s ease;
+  }
+  .show__slide.swiper-slide-active { opacity: 1; }
+  .show__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.12);
+    transition: transform 6s ease-out;
+  }
+  /* langsamer Zoom auf dem aktiven Foto */
+  .show__slide.swiper-slide-active img { transform: scale(1); }
+
+  .show__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 3.5rem 1.4rem 1.3rem;
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, .75), transparent);
+    transform: translateY(12px);
+    opacity: 0;
+    transition: opacity .6s ease .25s, transform .6s ease .25s;
+  }
+  .show__slide.swiper-slide-active .show__caption { opacity: 1; transform: none; }
+  .show__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--hrr-orange);
+    font-size: .8rem;
+  }
+
+  .show__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .show__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    color: #fff;
+    background: rgba(255, 255, 255, .06);
+    cursor: pointer;
+    transition: background .3s, border-color .3s;
+  }
+  .show__btn:hover { background: var(--hrr-orange); border-color: var(--hrr-orange); }
+  .show__pagination { position: static; display: flex; gap: .5rem; width: auto !important; }
+  .show__pagination :global(.swiper-pagination-bullet) {
+    width: 8px;
+    height: 8px;
+    margin: 0 !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .35);
+    opacity: 1;
+    transition: width .4s, background .4s;
+  }
+  .show__pagination :global(.swiper-pagination-bullet-active) { width: 28px; background: var(--hrr-orange); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .show__slide img, .show__caption { transition: none; }
+  }
+</style>

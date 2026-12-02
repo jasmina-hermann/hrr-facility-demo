@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Main.astro";
 import AudiencePage from "../components/AudiencePage.astro";
+import PhotoShow from "../components/PhotoShow.astro";
 import { IMAGES } from "../consts";
 ---
 
@@ -47,9 +48,19 @@ import { IMAGES } from "../consts";
       "Bei Ihnen arbeiten immer die gleichen Leute. Sie wissen, wer kommt, und wir kennen Ihr Zuhause. Wir besprechen mit Ihnen, was Sie brauchen, und machen eine klare Offerte. Regelmässig oder einmalig, ganz wie es für Sie passt.",
     ]}
     photo={{ src: "/img/privat-kontakt.jpg", fallback: IMAGES.team.src, alt: "Mitarbeiter der H-R-R Facility GmbH", pos: "center 14%" }}
-  />
-</Layout>
-    image={IMAGES.garten}
-    contactTitle="Offerte für Ihr Zuhause"
-  />
+  >
+    <PhotoShow
+      slot="gallery"
+      title="So arbeiten wir bei Ihnen"
+      text="Echte Einsätze, echtes Team. Ein Blick hinter die Kulissen von H-R-R."
+      slides={[
+        { src: "/img/privat-slide-1.jpg", alt: "Drei Mitarbeiterinnen von H-R-R vor dem Firmenwagen", caption: "Unser Team", pos: "center 40%" },
+        { src: "/img/privat-slide-2.jpg", alt: "Mitarbeiterin von H-R-R reinigt eine Küche", caption: "Küche und Bad", pos: "45% center" },
+        { src: "/img/privat-slide-3.jpg", alt: "Mitarbeiter von H-R-R reinigt eine Küche in einer Wohnung", caption: "Wohnungsreinigung", pos: "center 40%" },
+        { src: "/img/privat-slide-4.jpg", alt: "Reinigung einer Solaranlage auf dem Dach", caption: "Solaranlagen und Fenster", pos: "40% center" },
+        { src: "/img/privat-slide-5.jpg", alt: "Mitarbeiterin von H-R-R reinigt ein Waschbecken", caption: "Sauber bis ins Detail", pos: "center 40%" },
+        { src: "/img/privat-slide-6.jpg", alt: "Reinigungsmittel mit H-R-R Etikett", caption: "Eigene Reinigungsmittel", pos: "center center" },
+      ]}
+    />
+  </AudiencePage>
 </Layout>
